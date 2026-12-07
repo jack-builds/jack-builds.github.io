@@ -1,0 +1,67 @@
+---
+/**
+ * Theme toggle. Cycles the stored preference; also reacts to OS changes
+ * when the user has never made a choice.
+ */
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+  aria-label="Toggle colour theme"
+  title="Toggle colour theme"
+>
+  <!-- sun -->
+  <svg
+    class="size-4 [html[data-theme='light']_&]:hidden"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <!-- moon -->
+  <svg
+    class="hidden size-4 [html[data-theme='light']_&]:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+
+  function set(theme: 'light' | 'dark') {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {}
+  }
+
+  btn?.addEventListener('click', () => {
+    set(root.dataset.theme === 'light' ? 'dark' : 'light');
+  });
+
+  mq.addEventListener('change', (e) => {
+    // Only follow the OS if the user never picked a theme explicitly.
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (!saved) root.dataset.theme = e.matches ? 'light' : 'dark';
+  });
+</script>

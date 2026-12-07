@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { getNotes, collectTags } from '../../lib/content';
+
+const notes = await getNotes();
+const tags = collectTags(notes);
+---
+
+<BaseLayout
+  title="Notes"
+  description="Short field notes, trip logs, and build logs — the stuff that doesn't need an essay."
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-5xl px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20">
+      <p class="label">Notes</p>
+      <h1 class="mt-4 max-w-2xl text-4xl font-medium tracking-[-0.035em] leading-[1] sm:text-5xl">
+        Shorter writing.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        Trip logs, build logs, and dead ends. Things worth recording that don't need a full
+        write-up.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-14">
+    {
+      notes.length === 0 ? (
+        <p class="rounded-xl border border-dashed border-line p-12 text-center text-sm text-muted">
+          No notes yet.
+        </p>
+      ) : (
+        <>
+          <FilterBar target="notes-list" tags={tags} placeholder="Search notes…" noun="notes" />
+          <ul id="notes-list" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {notes.map((item) => (
+              <NoteCard item={item} />
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+</BaseLayout>

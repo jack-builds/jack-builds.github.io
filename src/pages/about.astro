@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="About"
+  description="Jack Warkentin — I build hardware and software, and document the process."
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-5xl px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20">
+      <p class="label">About</p>
+      <h1 class="mt-4 max-w-3xl text-4xl font-medium tracking-[-0.035em] leading-[1.02] sm:text-5xl">
+        I'm Jack. I'd rather build the thing than talk about building the thing — but I've learned
+        the write-up is half the work.
+      </h1>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-16">
+    <div class="grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+      <div class="prose prose-neutral max-w-2xl">
+        <p>
+          I'm a student in the Sierra Nevada foothills. Most of what I do sits at the seam between
+          physical and digital: a coffee machine I'm building from bare parts, a terrain engine,
+          a homelab that runs my own DNS and routing.
+        </p>
+
+        <p>
+          The pattern I keep coming back to is <strong>taking something apart far enough to
+          understand it, then building my own version</strong>. Not because the original was bad,
+          but because that's the only way I've found to actually learn how a system works.
+        </p>
+
+        <h2>How I work</h2>
+
+        <p>
+          I write things down. Every project here has a written record of the decisions — what I
+          chose, what I rejected, and what broke. When I look back at a build from a year ago, the
+          notes are usually worth more than the code.
+        </p>
+
+        <p>
+          I'd rather ship something honest than something impressive. A project marked
+          <em>paused</em> on this site is paused, not abandoned quietly.
+        </p>
+
+        <h2>Outside</h2>
+
+        <p>
+          When I'm not at a keyboard I'm in the mountains — backpacking, mountain biking,
+          climbing, and photographing it. The Sierra is home turf: Kings Canyon, Sequoia, the
+          Eastern Sierra. Long self-powered trips over technical objectives.
+        </p>
+      </div>
+
+      <aside class="space-y-8">
+        <div class="rounded-xl border border-line bg-elev/50 p-5">
+          <p class="label">Currently</p>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li class="flex justify-between gap-4">
+              <span class="text-faint">Age</span><span class="text-fg">15</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span class="text-faint">Based</span><span class="text-fg">California</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span class="text-faint">Focus</span><span class="text-fg">Hardware + web</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span class="text-faint">Status</span>
+              <a href="/now/" class="text-accent hover:underline">Open to work</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="label">Reach me</p>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li>
+              <a href={`mailto:${SITE.email}`} class="link-underline text-fg">{SITE.email}</a>
+            </li>
+            <li>
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="me noopener noreferrer"
+                class="link-underline text-fg">github.com/jack-builds ↗</a
+              >
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

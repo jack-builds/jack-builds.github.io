@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getNotes, formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notes', ({ data }) => !data.draft);
+  const sorted = await getNotes();
+
+  return entries.map((entry) => {
+    const i = sorted.findIndex((e) => e.id === entry.id);
+    const prev = i > 0 ? sorted[i - 1] : null;
+    const next = i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null;
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prev: prev ? { title: prev.data.title, href: `/notes/${prev.id}/` } : null,
+        next: next ? { title: next.data.title, href: `/notes/${next.id}/` } : null,
+      },
+    };
+  });
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const meta = [
+  { label: 'Date', value: formatDate(d.date) },
+  ...(d.location ? [{ label: 'Where', value: d.location }] : []),
+  ...(d.tags.length ? [{ label: 'Tags', value: d.tags.join(', ') }] : []),
+];
+---
+
+<PostLayout
+  title={d.title}
+  summary={d.summary}
+  meta={meta}
+  headings={headings}
+  backHref="/notes/"
+  backLabel="All notes"
+  publishedTime={d.date}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</PostLayout>

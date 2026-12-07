@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { getWork, collectTags } from '../../lib/content';
+
+const work = await getWork();
+const tags = collectTags(work);
+---
+
+<BaseLayout
+  title="Work"
+  description="Projects, from-scratch hardware, and systems work — with the parts that were hard."
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-5xl px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20">
+      <p class="label">Work</p>
+      <h1 class="mt-4 max-w-2xl text-4xl font-medium tracking-[-0.035em] leading-[1] sm:text-5xl">
+        Everything I've built and written up.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        {work.length} project{work.length === 1 ? '' : 's'}. Each one is documented with the actual
+        technical decisions, not just a feature list.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-14">
+    <FilterBar target="work-list" tags={tags} placeholder="Search projects by name or stack…" noun="projects" />
+
+    <ul id="work-list" class="mt-10 grid gap-5 sm:grid-cols-2">
+      {work.map((item) => <WorkCard item={item} />)}
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import { getFeaturedWork, getNotes } from '../lib/content';
+import { SITE } from '../consts';
+import { NOW_UPDATED, NOW_HEADLINE } from '../data/status';
+
+const work = await getFeaturedWork(3);
+const notes = (await getNotes()).slice(0, 3);
+const [lead, ...rest] = work;
+---
+
+<BaseLayout>
+  <!-- ============================ Hero ============================ -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-5xl px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
+      <div class="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+        <!-- Left: statement -->
+        <div>
+          <p class="animate-rise label flex items-center gap-2">
+            <span class="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            Sierra Nevada · building in public
+          </p>
+
+          <h1
+            class="animate-rise stagger-1 mt-7 max-w-2xl text-[2.5rem] font-medium tracking-[-0.04em] leading-[0.98] sm:text-5xl lg:text-[2.875rem]"
+          >
+            I build things and<br class="hidden sm:block" /> document how they work.
+          </h1>
+
+          <p class="animate-rise stagger-2 mt-7 max-w-xl text-lg leading-relaxed text-muted">
+            Hardware, web systems, and self-hosted infrastructure — designed from scratch, written
+            up honestly, including the parts that didn't work.
+          </p>
+
+          <div class="animate-rise stagger-3 mt-9 flex flex-wrap items-center gap-3">
+            <a
+              href="/work/"
+              class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+            >
+              See the work
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/about/"
+              class="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm text-fg transition-colors hover:border-line-strong"
+            >
+              About me
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: live status, not decoration -->
+        <div class="animate-rise stagger-2 lg:pt-2">
+          <div class="rounded-xl border border-line bg-elev/50 p-5">
+            <div class="flex items-center justify-between">
+              <p class="label">Now</p>
+              <p class="font-mono text-[0.625rem] text-faint">{NOW_UPDATED}</p>
+            </div>
+
+            <p class="mt-4 text-sm font-medium text-fg">{NOW_HEADLINE}</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Three subsystems on the bench: pump control, temperature feedback, and getting the
+              ESP32 to talk to the Pi without dropping frames.
+            </p>
+
+            <div class="mt-5 border-t border-line pt-4">
+              <a
+                href="/now/"
+                class="inline-flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint transition-colors hover:text-accent"
+              >
+                What I'm doing now <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= Selected work ========================= -->
+  <section class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="label">Selected work</p>
+        <h2 class="mt-3 text-2xl font-medium tracking-[-0.025em] sm:text-3xl">
+          Things I've built, and what was hard about them.
+        </h2>
+      </div>
+      <a
+        href="/work/"
+        class="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint transition-colors hover:text-accent"
+      >
+        All projects →
+      </a>
+    </div>
+
+    {
+      work.length === 0 ? (
+        <p class="rounded-xl border border-dashed border-line p-10 text-center text-sm text-muted">
+          No published projects yet. Run <code class="font-mono text-fg">npm run new work</code> to
+          add one.
+        </p>
+      ) : (
+        <ul class="grid gap-5 sm:grid-cols-2">
+          {lead && <WorkCard item={lead} variant="wide" class="sm:col-span-2" />}
+          {rest.map((item) => (
+            <WorkCard item={item} />
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <!-- ============================ Notes ============================ -->
+  {
+    notes.length > 0 && (
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="label">Notes</p>
+              <h2 class="mt-3 text-2xl font-medium tracking-[-0.025em] sm:text-3xl">
+                Shorter things. Trip logs, build logs, dead ends.
+              </h2>
+            </div>
+            <a
+              href="/notes/"
+              class="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint transition-colors hover:text-accent"
+            >
+              All notes →
+            </a>
+          </div>
+          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {notes.map((item) => (
+              <NoteCard item={item} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- =========================== Contact =========================== -->
+  <section class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+      <div class="grid gap-8 sm:grid-cols-[1.4fr_1fr] sm:items-end">
+        <div>
+          <p class="label">Contact</p>
+          <h2 class="mt-3 max-w-lg text-2xl font-medium tracking-[-0.025em] sm:text-3xl">
+            Building something and want a second pair of hands?
+          </h2>
+        </div>
+        <div class="sm:text-right">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="link-underline text-sm text-fg">{SITE.email}</a
+          >
+          <p class="mt-2 text-sm text-muted">or find me on GitHub</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

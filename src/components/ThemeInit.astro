@@ -1,0 +1,15 @@
+---
+/** Applies the saved or system theme before first paint to prevent a flash. */
+---
+
+<script is:inline>
+  (() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = saved || system;
+    } catch {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  })();
+</script>

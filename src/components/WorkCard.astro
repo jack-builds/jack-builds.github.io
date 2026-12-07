@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import type { Work } from '../lib/content';
+import { STATUS_LABEL } from '../consts';
+
+interface Props {
+  item: Work;
+  /** `wide` is the lead card on the homepage. */
+  variant?: 'card' | 'wide';
+  class?: string;
+}
+
+const { item, variant = 'card', class: className = '' } = Astro.props;
+const { title, summary, status, year, stack, cover, coverAlt, repo } = item.data;
+
+const searchText = [title, summary, ...stack].join(' ').toLowerCase();
+const href = `/work/${item.id}/`;
+
+// Only go horizontal when there's an image to fill the second column.
+const horizontal = variant === 'wide' && Boolean(cover);
+---
+
+<li
+  data-card
+  data-search={searchText}
+  data-tags={stack.join('|').toLowerCase()}
+  class:list={[
+    'group relative overflow-hidden rounded-xl border border-line bg-elev/40 transition-colors hover:border-line-strong',
+    horizontal && 'sm:grid sm:grid-cols-[1.2fr_1fr]',
+    className,
+  ]}
+>
+  <!-- Stretched link: one click target for the whole card, no nested anchors. -->
+  <a href={href} class="absolute inset-0">
+    <span class="sr-only">Read the {title} case study</span>
+  </a>
+
+  {
+    cover && (
+      <div class:list={[horizontal && 'order-2', 'overflow-hidden border-line max-sm:border-b', horizontal && 'sm:border-l']}>
+        <Image
+          src={cover}
+          alt={coverAlt ?? ''}
+          widths={[480, 720, 1080]}
+          sizes={horizontal ? '(min-width: 640px) 40vw, 100vw' : '(min-width: 640px) 50vw, 100vw'}
+          class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-full"
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+
+  <div class:list={['flex flex-col gap-4', variant === 'wide' ? 'p-6 sm:p-8' : 'p-6']}>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-faint">{year}</span>
+      <span class="text-line-strong" aria-hidden="true">/</span>
+      <span
+        class:list={[
+          'font-mono text-[0.625rem] uppercase tracking-[0.12em]',
+          status === 'building' ? 'text-accent' : 'text-faint',
+        ]}
+      >
+        {STATUS_LABEL[status] ?? status}
+      </span>
+    </div>
+
+    {
+      /* Wide without a cover has room for two columns, so use it rather than
+         leaving half the card empty. */
+      variant === 'wide' && !cover ? (
+        <div class="grid gap-5 sm:grid-cols-[1fr_1.1fr] sm:items-start sm:gap-10">
+          <h3 class="text-xl font-medium tracking-tight text-fg sm:text-2xl">
+            {title}
+            <span
+              class="ml-1 inline-block text-faint transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </h3>
+          <p class="text-[0.9375rem] leading-relaxed text-muted">{summary}</p>
+        </div>
+      ) : (
+        <div>
+          <h3
+            class:list={[
+              'font-medium tracking-tight text-fg',
+              variant === 'wide' ? 'text-xl sm:text-2xl' : 'text-lg',
+            ]}
+          >
+            {title}
+            <span
+              class="ml-1 inline-block text-faint transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </h3>
+          <p
+            class:list={[
+              'mt-2 leading-relaxed text-muted',
+              variant === 'wide' ? 'max-w-md text-[0.9375rem]' : 'text-sm',
+            ]}
+          >
+            {summary}
+          </p>
+        </div>
+      )
+    }
+
+    <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2">
+      {stack.slice(0, 4).map((s) => <span class="label">{s}</span>)}
+      {
+        repo && (
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 ml-auto inline-flex items-center gap-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint transition-colors hover:text-accent"
+          >
+            Source <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</li>

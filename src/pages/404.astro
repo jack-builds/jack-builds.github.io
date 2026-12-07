@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" description="That page doesn't exist." noindex>
+  <section class="mx-auto flex max-w-5xl flex-col items-start px-5 py-28 sm:px-8 sm:py-36">
+    <p class="label">Error 404</p>
+    <h1 class="mt-4 max-w-2xl text-4xl font-medium tracking-[-0.035em] leading-[1] sm:text-6xl">
+      This page doesn't exist.
+    </h1>
+    <p class="mt-5 max-w-md text-lg text-muted">
+      Either I moved it or I never wrote it. Both are plausible.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+        >Go home</a
+      >
+      <a
+        href="/work/"
+        class="rounded-md border border-line px-4 py-2.5 text-sm text-fg transition-colors hover:border-line-strong"
+        >Browse work</a
+      >
+    </div>
+  </section>
+</BaseLayout>

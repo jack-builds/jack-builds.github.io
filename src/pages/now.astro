@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NOW_ITEMS, NOW_UPDATED } from '../data/status';
+
+const updated = new Date(NOW_UPDATED);
+---
+
+<BaseLayout title="Now" description="What I'm building, learning, and planning right now.">
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-5xl px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20">
+      <p class="label">Now</p>
+      <h1 class="mt-4 text-4xl font-medium tracking-[-0.035em] leading-[1] sm:text-5xl">
+        What I'm doing right now.
+      </h1>
+      <p class="mt-5 text-sm text-muted">
+        Updated <time datetime={updated.toISOString()}>{NOW_UPDATED}</time>. If this is months old,
+        I've drifted — tell me.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-16">
+    <dl class="divide-y divide-line">
+      {
+        NOW_ITEMS.map((item) => (
+          <div class="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <dt class="label pt-1">{item.label}</dt>
+            <dd class="text-[0.9375rem] leading-relaxed text-muted">
+              {item.href ? (
+                <a href={item.href} class="link-underline text-fg">
+                  {item.value}
+                </a>
+              ) : (
+                item.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</BaseLayout>
