@@ -11,9 +11,12 @@ interface Props {
   placeholder?: string;
   /** Noun used in the screen-reader result count. */
   noun?: string;
+  /** How many tag chips to show. Search still covers the rest. */
+  limit?: number;
 }
 
-const { target, tags, placeholder = 'Search…', noun = 'items' } = Astro.props;
+const { target, tags, placeholder = 'Search…', noun = 'items', limit = 10 } = Astro.props;
+const visibleTags = tags.slice(0, limit);
 ---
 
 <div class="flex flex-col gap-5" data-filter data-target={target} data-noun={noun}>
@@ -50,7 +53,7 @@ const { target, tags, placeholder = 'Search…', noun = 'items' } = Astro.props;
         >
           All
         </button>
-        {tags.map((tag) => (
+        {visibleTags.map((tag) => (
           <button
             type="button"
             data-tag={tag.toLowerCase()}
@@ -111,12 +114,27 @@ const { target, tags, placeholder = 'Search…', noun = 'items' } = Astro.props;
       if (empty) empty.hidden = shown !== 0;
     }
 
-    // Read a tag from the URL hash so /work/#hardware deep-links into a filter.
-    const hash = decodeURIComponent(location.hash.replace('#', '')).toLowerCase();
-    if (hash && tagButtons.some((b) => b.dataset.tag === hash)) {
+    // Read a tag from the URL hash so /work/#esp32 deep-links into a filter.
+    // Check the cards, not the chips — a tag may be beyond the chip cap.
+    function syncFromHash() {
+      const hash = decodeURIComponent(location.hash.replace('#', '')).toLowerCase();
+      if (!hash) return false;
+      const isReal = cards.some((c) => (c.dataset.tags ?? '').split('|').includes(hash));
+      if (!isReal) return false;
       tag = hash;
       for (const b of tagButtons) b.setAttribute('aria-pressed', String(b.dataset.tag === hash));
+      apply();
+      return true;
     }
+
+    syncFromHash();
+    window.addEventListener('hashchange', () => {
+      if (!syncFromHash()) {
+        tag = '';
+        for (const b of tagButtons) b.setAttribute('aria-pressed', String(b.dataset.tag === ''));
+        apply();
+      }
+    });
 
     search?.addEventListener('input', () => {
       query = search.value.trim().toLowerCase();

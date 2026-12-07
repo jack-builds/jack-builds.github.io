@@ -24,13 +24,21 @@ export async function getFeaturedWork(limit = 3): Promise<Work[]> {
   return (featured.length ? featured : all).slice(0, limit);
 }
 
-/** Unique stack/tag vocabulary across a set of entries, alphabetised. */
+/**
+ * Unique tag vocabulary across a set of entries, ordered by how often each one
+ * appears (then alphabetically). Frequency ordering matters: the filter bar
+ * shows only the top few, so the most useful tags have to come first.
+ */
 export function collectTags(entries: { data: { stack?: string[]; tags?: string[] } }[]) {
-  const set = new Set<string>();
+  const counts = new Map<string, number>();
   for (const e of entries) {
-    for (const t of e.data.stack ?? e.data.tags ?? []) set.add(t);
+    for (const t of e.data.stack ?? e.data.tags ?? []) {
+      counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
   }
-  return [...set].sort((a, b) => a.localeCompare(b));
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([tag]) => tag);
 }
 
 export function formatDate(date: Date): string {
