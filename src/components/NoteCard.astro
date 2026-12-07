@@ -15,7 +15,7 @@ const searchText = [title, summary, location ?? '', ...tags].join(' ').toLowerCa
 <li data-card data-search={searchText} data-tags={tags.join('|').toLowerCase()} class="group">
   <a
     href={`/notes/${item.id}/`}
-    class="flex flex-col gap-4 overflow-hidden rounded-xl border border-line bg-elev/40 p-0 transition-colors hover:border-line-strong"
+    class="flex h-full flex-col gap-4 overflow-hidden rounded-xl border border-line bg-elev/40 p-0 transition-colors hover:border-line-strong"
   >
     {
       cover && (
