@@ -1,8 +1,8 @@
 /**
- * Headless smoke test for the listening page.
+ * Headless smoke test for the listening guide.
  *
  * Runs the real built bundle against a minimal DOM stub so a renderer that
- * throws, or silently produces an empty panel, fails here instead of in a
+ * throws, or silently produces an empty page, fails here instead of in a
  * browser. Usage: node scripts/test-listening-page.mjs
  */
 import fs from 'node:fs';
@@ -13,6 +13,7 @@ const DIST = path.resolve('dist');
 const dir = path.join(DIST, '_astro');
 const bundle = path.join(dir, fs.readdirSync(dir).find((f) => f.endsWith('.js')));
 const plan = JSON.parse(fs.readFileSync('public/plan.json', 'utf8'));
+const expected = new Set(plan.filter((d) => d.album).map((d) => d.album.artist + '|' + d.album.album));
 
 // ---- DOM stub -------------------------------------------------------------
 const nodes = new Map();
@@ -26,7 +27,6 @@ function node(id) {
     style: {},
     files: [],
     value: '',
-    open: false,
     get innerHTML() { return this._html; },
     set innerHTML(v) { this._html = v; },
     get textContent() { return this._text; },
@@ -44,25 +44,10 @@ function get(id) {
   return nodes.get(id);
 }
 
-// Pin "now" to a known album day so album-dependent output is deterministic.
-const FIXED = new Date(2027, 2, 15, 9, 30, 0).getTime();
-const RealDate = Date;
-globalThis.Date = class extends RealDate {
-  constructor(...a) { super(...(a.length ? a : [FIXED])); }
-  static now() { return FIXED; }
-};
-
-const tabs = ['today', 'plan', 'log'].map((t) => {
-  const n = node(t);
-  n._attrs = { 'data-tab': t };
-  return n;
-});
-
-const listeners = {};
 globalThis.document = {
   getElementById: get,
-  querySelectorAll: (sel) => (sel === '.tab' ? tabs : []),
-  addEventListener: (type, cb) => { (listeners[type] ||= []).push(cb); },
+  querySelectorAll: () => [],
+  addEventListener: () => {},
   createElement: () => node('a'),
 };
 globalThis.window = { scrollTo() {} };
@@ -80,40 +65,41 @@ globalThis.fetch = async () => ({ ok: true, json: async () => plan });
 
 // ---- run ------------------------------------------------------------------
 await import(pathToFileURL(bundle).href);
-await new Promise((r) => setTimeout(r, 450));
+await new Promise((r) => setTimeout(r, 300));
 
-const today = get('panel-today').innerHTML;
-tabs[1].onclick();
-const planPanel = get('panel-plan').innerHTML;
-tabs[2].onclick();
-const log = get('panel-log').innerHTML;
+const full = get('guide').innerHTML;
+const countFull = get('count').textContent;
 
-// Open a chapter the way a user would, and confirm the body fills on demand.
-const body = node('ch-body');
-let filled = '';
-const details = {
-  tagName: 'DETAILS',
-  open: true,
-  _attrs: { 'data-ch': '1' },
-  getAttribute(a) { return this._attrs[a] ?? null; },
-  querySelector: () => ({ get innerHTML() { return filled; }, set innerHTML(v) { filled = v; } }),
-};
-for (const cb of listeners.toggle || []) cb({ target: details });
+// Search path: type in the box, wait out the debounce, read the new render.
+get('q').value = 'reggae';
+get('q').oninput();
+await new Promise((r) => setTimeout(r, 250));
+const filtered = get('guide').innerHTML;
+const countFiltered = get('count').textContent;
+
+// Restore the full list so the note-binding count is meaningful.
+get('q').value = '';
+get('q').oninput();
+await new Promise((r) => setTimeout(r, 250));
+
+const cards = (full.match(/<details/g) || []).length;
+const noteBoxes = (full.match(/data-note=/g) || []).length;
+const chapters = (full.match(/<section/g) || []).length;
+const keys = [...full.matchAll(/data-key="([^"]+)"/g)].map((m) => m[1]);
 
 const checks = [
-  ['today panel has a task title', /<h2[^>]*>[^<]{5,}<\/h2>/.test(today)],
-  ['today panel shows the album', /Open album/.test(today)],
-  ['today panel has the done button', today.includes('id="btn-done"')],
-  ['today panel has the note box', today.includes('id="note"')],
-  ['today panel links to Spotify', today.includes('open.spotify.com')],
-  ['plan panel renders every chapter', (planPanel.match(/<details/g) || []).length >= 12],
-  ['plan defers week markup', (planPanel.match(/data-ch-body/g) || []).length >= 12],
-  ['chapter body fills on open', /W\d+/.test(filled) && filled.includes('data-go')],
-  ['log panel renders', log.length > 30],
-  ['stat line filled', /Day \d+ of 365/.test(get('stat-line').textContent)],
-  ['progress bar set', String(get('bar').style.width).endsWith('%')],
-  ['no unresolved template literals', !today.includes('${') && !planPanel.includes('${')],
-  ['no undefined leaked', !/undefined/.test(today + planPanel + filled)],
+  ['renders one card per album', cards === expected.size],
+  ['every card is unique', new Set(keys).size === expected.size],
+  ['renders every chapter', chapters >= 12],
+  ['each card has a note box', noteBoxes === expected.size],
+  ['listen-for line present', (full.match(/Listen for/g) || []).length === expected.size],
+  ['Spotify links present', full.includes('open.spotify.com')],
+  ['count reads the shelf size', countFull === `${expected.size} albums`],
+  ['search filters', filtered.length < full.length && /of \d+$/.test(countFiltered)],
+  ['search keeps matching chapter', filtered.includes('Island Time')],
+  ['no unresolved template literals', !full.includes('${') && !filtered.includes('${')],
+  ['no undefined leaked', !/undefined/.test(full + filtered)],
+  ['no null leaked', !/>null</.test(full)],
 ];
 
 let bad = 0;
@@ -121,5 +107,5 @@ for (const [name, ok] of checks) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
   if (!ok) bad++;
 }
-console.log(`\nplan ${plan.length} entries · today ${today.length}B · plan ${planPanel.length}B · chapter ${filled.length}B`);
+console.log(`\nalbums ${expected.size} · cards ${cards} · chapters ${chapters} · html ${full.length}B · filtered ${filtered.length}B`);
 process.exit(bad ? 1 : 0);

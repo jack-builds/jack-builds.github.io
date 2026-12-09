@@ -1,81 +1,71 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import plan from '../../data/year-plan.json';
+
+const albums = new Set(
+  plan.flatMap((d) => (d.album ? [`${d.album.artist}|${d.album.album}`] : []))
+);
+const chapters = new Set(plan.filter((d) => d.n > 0).map((d) => d.chapter));
 ---
 
 <BaseLayout
   title="The Listening Year"
-  description="A dated, one-album-a-week listening plan: 51 records, 12 chapters, and one small task a day. Track what stuck."
+  description="A reference shelf of 51 albums in 12 chapters — what each record is for, the one thing to listen for, and the tracks to start with."
 >
   <section class="border-b border-line">
-    <div class="mx-auto max-w-2xl px-5 pb-10 pt-12 sm:px-8 sm:pt-16">
-      <p class="label">Personal system · 2026–27</p>
+    <div class="mx-auto max-w-3xl px-5 pb-10 pt-12 sm:px-8 sm:pt-16">
+      <p class="label">Reference · not a checklist</p>
       <h1 class="display mt-4 text-4xl sm:text-5xl">The Listening Year</h1>
       <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-        One album a week, heard properly. Twelve chapters, {plan.filter((d) => d.n > 0).length}
-        dated days, and one small task each day so the album actually lands instead of passing
-        through. Everything you notice is saved on this device.
+        {albums.size} albums in {chapters.size} chapters: what each record is for, the one thing to
+        listen for, and the tracks to start with. Pick by mood or by chapter — nothing to keep up
+        with, and no streak to break.
       </p>
-      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <span class="label" id="stat-line">Loading…</span>
-      </div>
-      <div class="mt-4 h-1 w-full max-w-md overflow-hidden rounded-full bg-line">
-        <div id="bar" class="h-full w-0 rounded-full bg-accent transition-[width] duration-500"></div>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <input
+          id="q"
+          type="search"
+          class="input w-full max-w-sm"
+          placeholder="Search albums, artists, or a reason…"
+          aria-label="Search the album guide"
+        />
+        <span class="label" id="count"></span>
       </div>
     </div>
   </section>
 
-  <div class="sticky top-0 z-20 border-b border-line bg-bg/95 backdrop-blur">
-    <div class="mx-auto flex max-w-2xl gap-1 px-5 sm:px-8">
-      <button data-tab="today" class="tab is-on">Today</button>
-      <button data-tab="plan" class="tab">The plan</button>
-      <button data-tab="log" class="tab">Log</button>
-    </div>
-  </div>
-
-  <div class="mx-auto max-w-2xl px-5 sm:px-8">
-    <div id="panel-today" class="panel py-10"></div>
-    <div id="panel-plan" class="panel hidden py-10"></div>
-    <div id="panel-log" class="panel hidden py-10"></div>
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <div id="guide" class="py-8"></div>
 
     <div class="border-t border-line py-8">
-      <p class="label">Your data</p>
-      <p class="mt-3 text-sm leading-relaxed text-muted">
-        Everything lives in this browser's local storage — no account, no server, nothing sent
-        anywhere. Export a copy before you clear your browser or switch devices.
+      <p class="label">Your notes</p>
+      <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+        Notes live in this browser only — no account, nothing sent anywhere. Export a copy if you
+        switch devices or clear the browser.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         <button id="btn-export" class="btn">Download a backup</button>
         <button id="btn-import" class="btn">Restore a backup</button>
         <input id="file" type="file" accept="application/json" class="hidden" />
-        <button id="btn-reset" class="btn btn-quiet">Erase everything</button>
+        <button id="btn-reset" class="btn btn-quiet">Erase notes</button>
       </div>
       <p id="io-note" class="mt-3 h-4 text-xs text-accent"></p>
     </div>
   </div>
 
   <noscript>
-    <p class="mx-auto max-w-2xl px-6 py-10 text-sm text-muted">
-      The day-by-day plan needs JavaScript. The master list is also available as plain text at
+    <p class="mx-auto max-w-3xl px-6 pb-10 text-sm text-muted">
+      The guide needs JavaScript. The plain-text album list is at
       <a class="text-accent underline" href="/plan.md">/plan.md</a>.
     </p>
   </noscript>
+
   <script>
     import '../../scripts/listening-year.js';
   </script>
 
   <style>
-    .tab {
-      padding: 0.85rem 0.9rem;
-      font-size: 0.8125rem;
-      color: var(--fg-muted);
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-    }
-    .tab.is-on {
-      color: var(--fg);
-      border-bottom-color: var(--accent);
-    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -89,11 +79,6 @@ import plan from '../../data/year-plan.json';
     }
     .btn:hover {
       border-color: var(--fg-faint);
-    }
-    .btn-on {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--bg);
     }
     .btn-quiet {
       background: transparent;
@@ -116,9 +101,6 @@ import plan from '../../data/year-plan.json';
       border-color: var(--accent);
       color: var(--accent);
     }
-    .chip-rm:hover {
-      color: var(--accent);
-    }
     .input {
       border: 1px solid var(--line);
       border-radius: 0.375rem;
@@ -133,8 +115,8 @@ import plan from '../../data/year-plan.json';
     summary::-webkit-details-marker {
       display: none;
     }
-    [data-go]:hover {
-      color: var(--accent);
+    summary::marker {
+      content: '';
     }
   </style>
 </BaseLayout>

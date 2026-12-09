@@ -125,3 +125,28 @@ export function importPayload(text) {
     kept: data.kept || {},
   };
 }
+
+/** The album shelf: one entry per record, in play order, with the chapter it belongs to. */
+export function albumShelf(plan) {
+  const seen = new Map();
+  for (const e of plan) {
+    if (!e.album) continue;
+    const key = e.album.artist + '|' + e.album.album;
+    const hit = seen.get(key);
+    if (!hit) {
+      seen.set(key, { key, chapter: e.chapter, week: e.week, date: e.date, ...e.album });
+    } else if (e.date < hit.date) {
+      hit.date = e.date;
+    }
+  }
+  return [...seen.values()];
+}
+
+/** Does this album match a free-text query? Searches everything a reader would type. */
+export function matches(album, q) {
+  const s = q.trim().toLowerCase();
+  if (!s) return true;
+  const hay = [album.artist, album.album, album.year, album.chapter, album.why, album.listen,
+    ...(album.tracks || [])].join(' ').toLowerCase();
+  return s.split(/\s+/).every((word) => hay.includes(word));
+}

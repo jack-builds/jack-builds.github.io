@@ -1,6 +1,6 @@
 ---
 title: The Listening Year
-summary: A dated, one-album-a-week listening plan — 51 records across 12 chapters, one small task a day, and a page that records what I actually heard.
+summary: A reference shelf of 51 albums in 12 chapters — what each record is for, the one thing to listen for, and the tracks to start with.
 status: building
 year: 2026
 role: Design, rules, and the plan
@@ -20,17 +20,20 @@ one decision a week about what survives it.**
 
 ## What it is
 
-A page with a date on it. Open it any day and it tells you exactly one thing to listen to, with the
-reason attached — and a single line telling you what to listen *for* in that album, which is the part
-I was missing. Everything else is quiet.
+A shelf of records, each with the reason it's there. Every album carries a one-line **listen for** —
+the fiddle answering the vocal, the bass being the lead, the drummer playing almost nothing — which
+is the part I was missing when I was just streaming.
 
-- 371 dated entries starting 14 December 2026, running a full year
 - 51 albums across 12 chapters, each chapter one month and one argument
-- Seven task types on rotation, so no two consecutive days ask the same thing of my attention
-- Every album carries a "listen for" line — the fiddle answering the vocal, the bass being the lead,
-  the drummer playing almost nothing
-- Saturday is the whole record front to back. That is the only listen that counts as the album;
-  Monday to Friday is preparation for it
+- Searchable, and each card opens to the reason, the listen-for line and three tracks to start with
+- A note box per album, saved in the browser, so what I actually noticed doesn't evaporate
+- Nothing to keep up with: no dates to fall behind on, no streak, no inbox
+
+**It started as a daily plan, and that was the mistake.** Version one was 371 dated entries with a
+task a day, a done button and a streak. It was accurate and I stopped opening it inside a week,
+because a system that asks something of you every single day has to compete with everything else you
+do every single day. The second version keeps the good part — the ordering and the listen-for lines —
+and drops the obligation. It's a reference you consult, not a program you follow.
 
 The chapters exist because my taste was narrower than I thought. Red dirt took 42% of my listening in
 2026 after being 0% in 2025, and three other things I claim to love fell to around 2%. So the year is
@@ -59,14 +62,17 @@ Three rules decide what gets in:
 
 ## What's honest about it
 
-It runs entirely in the browser. Notes, check-ins, and the songs I keep live in local storage — no
-account, no database, nothing sent anywhere, and an export button because that also means it can
-disappear if I clear the browser.
+It runs entirely in the browser. Notes live in local storage — no account, no database, nothing sent
+anywhere, and an export button because that also means they can disappear if I clear the browser.
 
-The first attempt at this was an automation instance that emailed me a plan each morning. It worked,
-and I stopped reading it. A daily email is something you receive; a page with your own notes on it is
-something you use. The second version records what I said rather than telling me what to do, and that
-turned out to be the difference between a system I looked at and one I actually open.
+Two earlier attempts are worth recording. The first was an automation instance that emailed me a plan
+each morning; it worked, and I stopped reading it. The second was the daily version of this page, with
+dates, a done button and a streak. Same failure, slower: something that asks for a decision every day
+has to win against everything else I do that day.
+
+What survived both attempts is the part with no obligation attached — the ordering, the reasons, and
+the listen-for lines. That's the whole thesis now: a reference you consult beats a program you
+follow.
 
 The direction, the albums I keep, and the rules are mine — the code and the copy were drafted with
 Hermes, the agent I run on my homelab, and then edited down.
