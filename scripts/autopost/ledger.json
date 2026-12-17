@@ -13,6 +13,19 @@
         "https://openrouter.ai/state-of-ai/2026"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:leaving-openrouter-for-opencode-go",
+      "collection": "note",
+      "slug": "leaving-openrouter-for-opencode-go",
+      "title": "I moved everything off OpenRouter to OpenCode Go",
+      "summary": "OpenRouter was running about $33 a month uncapped. I replaced it with a flat $10 OpenCode Go plan across Hermes, my memory service, and n8n.",
+      "published_at": "2026-12-17T05:02:52.629Z",
+      "sources": [
+        "session:20261216_104025_94829e",
+        "session:20261216_123015_178eb2"
+      ],
+      "revision": 1
     }
   ]
 }
