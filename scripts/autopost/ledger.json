@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "posts": []
+  "posts": [
+    {
+      "key": "note:state-of-ai-2026-in-numbers",
+      "collection": "note",
+      "slug": "state-of-ai-2026-in-numbers",
+      "title": "State of AI 2026, in numbers",
+      "summary": "OpenRouter's annual report: agents went from 19% to 79% of tokens, open-weight models took most of the volume, and price per token fell 84%.",
+      "published_at": "2026-12-17T05:01:29.095Z",
+      "sources": [
+        "session:20261216_203127_737a57",
+        "https://openrouter.ai/state-of-ai/2026"
+      ],
+      "revision": 1
+    }
+  ]
 }
