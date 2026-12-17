@@ -122,6 +122,34 @@ WCAG AA — check the ratio before changing a colour used for body copy.
 
 ---
 
+## Auto-posting (the agent)
+
+Hermes can publish to this site without Jack writing the post. Two layers:
+
+1. **In-session** — the Hermes skill `site-publisher` runs at the end of any session that did
+   project work or produced a blog-worthy conversation: it writes the post, runs the publisher,
+   and checks the live URL.
+2. **Nightly sweep** — the cron job "Site autopost" (20:30 daily, workdir this repo) runs
+   `scripts/autopost-digest.py` over recent Hermes sessions, project git activity, and what the
+   site already covers, then publishes up to two missed topics. It stays silent when there is
+   nothing worth posting.
+
+```bash
+# manual publish (agent or human)
+node scripts/publish.mjs --spec post.json --json       # write → build → commit → push → verify live
+node scripts/publish.mjs --spec post.json --dry-run    # validate the spec only
+node scripts/publish.mjs --spec post.json --update     # revise an existing entry (same slug/URL)
+node scripts/publish.mjs --spec post.json --no-push    # write + build only
+python3 scripts/autopost-digest.py --since-hours 30    # the digest the nightly job reads
+```
+
+- Every agent-published post is recorded in `scripts/autopost/ledger.json` (sources + date) and
+  lands as its own commit, so reverting one post is `git revert <commit>`.
+- The schema still guards the deploy: the publisher runs `npm run build` locally and CI runs it
+  again; a bad entry blocks publishing instead of shipping.
+- Pause the nightly job: `hermes cron pause "Site autopost"`. Remove it:
+  `hermes cron remove "Site autopost"`.
+
 ## Publishing
 
 Push to `main`. GitHub Actions runs `npm ci` then `npm run build`, and only deploys if that
