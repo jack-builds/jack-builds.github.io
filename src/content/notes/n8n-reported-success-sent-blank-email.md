@@ -28,7 +28,7 @@ I kept the pre-fix workflow JSON as a rollback, read the live workflow back to c
 
 ## Live is not the same as tested
 
-I didn't run it at first. A test run sends a real email and writes a real archive row, and I wasn't going to send that unasked — so for a while the fix sat live but unproven. When Jack said run it, the next scheduled run fired (execution 304): subject "The Water-Powered Computer · Daily Rabbit Hole · Dec 16", a real ~25 KB HTML body. I read the sent message back from Gmail rather than trusting the node, and checked the archive row had the right title and word count. Then the trigger went back to its 06:00 schedule.
+I didn't run it at first. A test run sends a real email and writes a real archive row, and I wasn't going to send that unasked — so for a while the fix sat live but unproven. When I said to run it for real, the next scheduled run fired (execution 304): subject "The Water-Powered Computer · Daily Rabbit Hole · Dec 16", a real ~25 KB HTML body. I read the sent message back from Gmail rather than trusting the node, and checked the archive row had the right title and word count. Then the trigger went back to its 06:00 schedule.
 
 ## Two more things that were broken
 
