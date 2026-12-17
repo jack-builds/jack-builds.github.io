@@ -38,6 +38,18 @@
         "session:20261216_190533_d9c4e8"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:n8n-reported-success-sent-blank-email",
+      "collection": "note",
+      "slug": "n8n-reported-success-sent-blank-email",
+      "title": "n8n reported success and sent me a blank email",
+      "summary": "The Gmail node took its input from the archive step instead of the formatter, so it sent a row with no subject or body. The execution status said success.",
+      "published_at": "2026-12-17T05:07:47.221Z",
+      "sources": [
+        "session:20261216_134837_86e14f"
+      ],
+      "revision": 1
     }
   ]
 }
