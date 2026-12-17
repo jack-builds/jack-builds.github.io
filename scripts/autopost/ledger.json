@@ -26,6 +26,18 @@
         "session:20261216_123015_178eb2"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:server-file-tree-for-agents",
+      "collection": "note",
+      "slug": "server-file-tree-for-agents",
+      "title": "I rebuilt my server's file tree so an agent can find things",
+      "summary": "Everything I create on my server now lives in a numbered ~/atlas/ tree with a README per area and one map. Moving the files was easy; the hidden references were the real project.",
+      "published_at": "2026-12-17T05:07:00.269Z",
+      "sources": [
+        "session:20261216_190533_d9c4e8"
+      ],
+      "revision": 1
     }
   ]
 }
