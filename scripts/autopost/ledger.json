@@ -37,7 +37,8 @@
       "sources": [
         "session:20261216_190533_d9c4e8"
       ],
-      "revision": 1
+      "revision": 2,
+      "updated_at": "2026-12-17T05:11:56.214Z"
     },
     {
       "key": "note:n8n-reported-success-sent-blank-email",

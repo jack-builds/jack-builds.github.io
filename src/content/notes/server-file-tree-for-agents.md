@@ -36,7 +36,7 @@ A few directories stay at the top level because something outside the agent depe
 
 The references were the project.
 
-- Nine scripts in the automation folder had `/home/jack/n8n-work` hardcoded.
+- Nine files in my automation folder had `/home/jack/n8n-work` hardcoded.
 - Eight skills named old paths. So did three files in the homelab repo.
 - The nightly backup script wrote to the old backup folder.
 - Two Hermes project registrations pointed at the old project root.
