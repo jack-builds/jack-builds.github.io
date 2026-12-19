@@ -64,6 +64,19 @@
         "session:local-e6a6ac7ad414a04770a1fa70d82821ef5212235fa20d44e2102526e4a9ca37ed"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:risk-tiers-and-a-kill-switch",
+      "collection": "note",
+      "slug": "risk-tiers-and-a-kill-switch",
+      "title": "I gave my agent three risk tiers and a kill switch",
+      "summary": "My setup had cron jobs, memory and a terminal, and nothing that said how much it could do alone. So I wrote risk tiers, tested a pause command, and cut a job's tools.",
+      "published_at": "2026-12-19T15:59:23.859Z",
+      "sources": [
+        "session:local-65687cb3c4adcca05dfc406c7ca459db49d205e0fa72fb3cd20d0ef0962f7b41",
+        "vault:Personal/AI setup — plain English guide"
+      ],
+      "revision": 1
     }
   ]
 }
