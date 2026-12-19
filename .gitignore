@@ -19,3 +19,6 @@ pnpm-debug.log*
 .DS_Store
 .idea/
 *.swp
+
+# agent autopost drafts awaiting Jack's approval (local only, never committed)
+autopost-drafts/
