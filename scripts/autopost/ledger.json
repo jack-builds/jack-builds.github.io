@@ -52,6 +52,18 @@
       ],
       "revision": 2,
       "updated_at": "2026-12-17T05:11:44.829Z"
+    },
+    {
+      "key": "note:openai-skydive-and-534-clones",
+      "collection": "note",
+      "slug": "openai-skydive-and-534-clones",
+      "title": "OpenAI Skydive shipped, and GitHub had 534 clones in 48 hours",
+      "summary": "Skydive streams your screen and voice into ChatGPT and acts while you talk. I went looking for an open-source clone, counted the repos, and checked my Mac.",
+      "published_at": "2026-12-19T15:57:59.955Z",
+      "sources": [
+        "session:local-e6a6ac7ad414a04770a1fa70d82821ef5212235fa20d44e2102526e4a9ca37ed"
+      ],
+      "revision": 1
     }
   ]
 }
