@@ -115,6 +115,20 @@
         "session:local-ab24155508d22a4ff47d2925f9631d0acfad342e08f208a4aa256ffe0c8e5abb"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:five-shelters-and-the-floor-length-number",
+      "collection": "note",
+      "slug": "five-shelters-and-the-floor-length-number",
+      "title": "I went looking for a 1-person tent and the numbers said 2-person",
+      "summary": "Five shelters at live prices and one measurement that killed every 1P: floor length. I'm going with the 2P X-Mid 2 — $319 plus poles, over budget.",
+      "published_at": "2026-12-23T15:47:07.431Z",
+      "sources": [
+        "session:local-04ab3151b57bf8ad856a068c7b91293bc7a8df417cc84af7e5865fbcc2fe183f",
+        "https://durstongear.com",
+        "https://tarptent.com"
+      ],
+      "revision": 1
     }
   ]
 }
