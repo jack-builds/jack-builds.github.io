@@ -103,6 +103,18 @@
         "atlas:10-projects/blink-local"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:expedition-list-four-tiers-five-trips",
+      "collection": "note",
+      "slug": "expedition-list-four-tiers-five-trips",
+      "title": "I sorted my expedition wish list into four tiers and five real trips",
+      "summary": "Packrafting, bikepacking and hiking from the Sierra to Greenland, sorted by what each one asks of you first — and the five that survived the cut.",
+      "published_at": "2026-12-23T15:46:07.435Z",
+      "sources": [
+        "session:local-ab24155508d22a4ff47d2925f9631d0acfad342e08f208a4aa256ffe0c8e5abb"
+      ],
+      "revision": 1
     }
   ]
 }
