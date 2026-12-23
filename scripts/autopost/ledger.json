@@ -129,6 +129,19 @@
         "https://tarptent.com"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:six-xl-trail-bikes-and-the-reach-number",
+      "collection": "note",
+      "slug": "six-xl-trail-bikes-and-the-reach-number",
+      "title": "I screened six used XL trail bikes by one number and two survived",
+      "summary": "Six XL listings, a written contract, and one number that killed three of them: reach. Two survived, and the best one is 490 miles away.",
+      "published_at": "2026-12-23T15:49:44.696Z",
+      "sources": [
+        "session:local-30bf4fcb31883d6c885ea64b7e7a2cae81a563934471d0a94b391caf1466184a",
+        "atlas:40-research/2026-12-17-xl-trail-bike-radar-check.md"
+      ],
+      "revision": 1
     }
   ]
 }
