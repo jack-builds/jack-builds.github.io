@@ -77,6 +77,19 @@
         "vault:Personal/AI setup — plain English guide"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:snes-had-no-firmware-so-the-agent-got-an-emulator",
+      "collection": "note",
+      "slug": "snes-had-no-firmware-so-the-agent-got-an-emulator",
+      "title": "My SNES has no firmware to hack, so I built the agent an emulator harness",
+      "summary": "No cartridge reader, no Game Genie, no 62-pin slot. So I built the software half first: an emulator harness where the agent drops a homebrew game's heart rate from 255 to 24.",
+      "published_at": "2026-12-23T15:44:20.852Z",
+      "sources": [
+        "session:local-584411274b4ab9947036c30310229752d36a89321b472a4842c5c8566ed541a9",
+        "atlas:10-projects/snes-re-agent"
+      ],
+      "revision": 1
     }
   ]
 }
