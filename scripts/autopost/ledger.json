@@ -142,6 +142,18 @@
         "atlas:40-research/2026-12-17-xl-trail-bike-radar-check.md"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:my-new-server-was-blocked-on-ssds-i-dont-need-yet",
+      "collection": "note",
+      "slug": "my-new-server-was-blocked-on-ssds-i-dont-need-yet",
+      "title": "My new server was blocked on SSDs I don't need yet",
+      "summary": "I wanted one agent per family member on a Raspberry Pi. The Pi was wrong and the real blocker is isolation. My ZimaBoard can run Proxmox today on the 32GB eMMC it already has.",
+      "published_at": "2026-12-23T15:50:48.607Z",
+      "sources": [
+        "session:local-b4759dcf6ce57b38b22fa42c038fff29ef943eb1fa8cb61046726ffdd8274828"
+      ],
+      "revision": 1
     }
   ]
 }
