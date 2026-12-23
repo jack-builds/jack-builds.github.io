@@ -154,6 +154,19 @@
         "session:local-b4759dcf6ce57b38b22fa42c038fff29ef943eb1fa8cb61046726ffdd8274828"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:my-agent-scored-10-out-of-20-on-remembering-me",
+      "collection": "note",
+      "slug": "my-agent-scored-10-out-of-20-on-remembering-me",
+      "title": "I tested whether my agent remembers me. It scored 10/20",
+      "summary": "I wrote 20 questions with verified answers and gave them to a fresh session with only memory tools. It got 10/20, and the misses were the facts from the last three days.",
+      "published_at": "2026-12-23T15:52:08.070Z",
+      "sources": [
+        "session:local-65687cb3c4adcca05dfc406c7ca459db49d205e0fa72fb3cd20d0ef0962f7b41",
+        "vault:Personal/Hermes Agent/memory-probe.md"
+      ],
+      "revision": 1
     }
   ]
 }
