@@ -90,6 +90,19 @@
         "atlas:10-projects/snes-re-agent"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:my-camera-probe-boots-disarmed",
+      "collection": "note",
+      "slug": "my-camera-probe-boots-disarmed",
+      "title": "On a 1.8 V camera board, the safe default is off until proven otherwise",
+      "summary": "I got the Pico 2 probe running for the Blink camera flash, but the only pin I trust so far is ground at 0.8 Ω — and reading the multimeter was the real work.",
+      "published_at": "2026-12-23T15:45:14.857Z",
+      "sources": [
+        "session:local-c48f259e4c02cfc09022eed6e347808fe9d15989e45515a89f6a0ae4ffd20284",
+        "atlas:10-projects/blink-local"
+      ],
+      "revision": 1
     }
   ]
 }
