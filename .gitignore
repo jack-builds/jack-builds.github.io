@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # agent autopost drafts awaiting Jack's approval (local only, never committed)
 autopost-drafts/
+
+# local Hermes plans and scratch
+.hermes/

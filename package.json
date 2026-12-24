@@ -13,8 +13,7 @@
     "check": "astro check",
     "new": "node scripts/new-post.mjs",
     "astro": "astro",
-    "test:listening": "node scripts/test-listening-page.mjs",
-    "plan": "python3 scripts/build_year_plan.py"
+    "test:site": "npm run build && node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
