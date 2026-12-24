@@ -19,46 +19,28 @@ const { target, tags, placeholder = 'Search…', noun = 'items', limit = 10 } = 
 const visibleTags = tags.slice(0, limit);
 ---
 
-<div class="flex flex-col gap-5" data-filter data-target={target} data-noun={noun}>
-  <div class="relative">
-    <svg
-      class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-faint"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7"></circle>
-      <path d="m20 20-3.5-3.5"></path>
-    </svg>
+<div class="filters" data-filter data-target={target} data-noun={noun}>
+  <div class="filter-search">
+    <label class="filter-label" for={`${target}-search`}>search</label>
     <input
+      id={`${target}-search`}
       type="search"
       data-filter-search
       placeholder={placeholder}
-      aria-label={placeholder}
-      class="w-full rounded-lg border border-line bg-elev/50 py-3 pl-11 pr-4 text-sm text-fg placeholder:text-faint focus:border-line-strong"
+      class="filter-input"
     />
   </div>
 
   {
     tags.length > 0 && (
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
-        <button
-          type="button"
-          data-tag=""
-          aria-pressed="true"
-          class="rounded-full border border-line-strong px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-fg transition-colors aria-pressed:border-accent aria-pressed:text-accent"
-        >
-          All
-        </button>
+      <div class="filter-tags" role="group" aria-label="Filter by tag">
+        <button type="button" data-tag="" aria-pressed="true" class="tag-btn">all</button>
         {visibleTags.map((tag) => (
           <button
             type="button"
             data-tag={tag.toLowerCase()}
             aria-pressed="false"
-            class="rounded-full border border-line px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint transition-colors hover:border-line-strong hover:text-fg aria-pressed:border-accent aria-pressed:text-accent"
+            class="tag-btn"
           >
             {tag}
           </button>
@@ -67,10 +49,10 @@ const visibleTags = tags.slice(0, limit);
     )
   }
 
-  <p class="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-faint" data-filter-count aria-live="polite"></p>
+  <p class="filter-count" data-filter-count aria-live="polite"></p>
 
-  <p data-filter-empty hidden class="py-16 text-center text-sm text-muted">
-    Nothing matches that yet.
+  <p data-filter-empty hidden class="filter-empty">
+    nothing matches that.
   </p>
 </div>
 

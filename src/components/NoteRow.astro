@@ -1,0 +1,26 @@
+---
+import { formatDate, type Note } from '../lib/content';
+
+interface Props {
+  item: Note;
+}
+
+const { item } = Astro.props;
+const { title, summary, date, location, tags } = item.data;
+const searchText = [title, summary, location ?? '', ...tags].join(' ').toLowerCase();
+---
+
+<li class="note-row" data-card data-search={searchText} data-tags={tags.join('|').toLowerCase()}>
+  <a class="note-row-link" href={`/notes/${item.id}/`}>
+    <span class="row-date">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {location && <span class="row-place">{location}</span>}
+    </span>
+    <span class="row-main">
+      <span class="row-title">{title}</span>
+      <span class="row-summary">{summary}</span>
+      {tags.length > 0 && <span class="row-tags">{tags.join(' / ')}</span>}
+    </span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>

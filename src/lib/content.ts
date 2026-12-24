@@ -42,12 +42,7 @@ export function collectTags(entries: { data: { stack?: string[]; tags?: string[]
 }
 
 export function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
+  return date.toISOString().slice(0, 10);
 }
 
 /** Rough reading time from rendered markdown. ~200 wpm. */

@@ -1,0 +1,24 @@
+---
+import type { Work } from '../lib/content';
+import { STATUS_LABEL } from '../consts';
+
+interface Props {
+  item: Work;
+}
+
+const { item } = Astro.props;
+const { title, summary, status, year, stack } = item.data;
+const searchText = [title, summary, ...stack].join(' ').toLowerCase();
+---
+
+<li class="work-row" data-card data-search={searchText} data-tags={stack.join('|').toLowerCase()}>
+  <a class="work-row-link" href={`/work/${item.id}/`}>
+    <span class="row-year">{year}</span>
+    <span class="row-status">{STATUS_LABEL[status] ?? status}</span>
+    <span class="row-main">
+      <span class="row-title">{title}</span>
+      <span class="row-summary">{summary}</span>
+      {stack.length > 0 && <span class="row-stack">{stack.join(' / ')}</span>}
+    </span>
+  </a>
+</li>
