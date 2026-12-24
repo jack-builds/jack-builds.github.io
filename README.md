@@ -1,6 +1,6 @@
 # jack-builds.github.io
 
-Personal site. Astro + Tailwind, fully static, deployed to GitHub Pages from `main`.
+Personal site. Astro + hand-written CSS, fully static, deployed to GitHub Pages from `main`.
 
 The design goal is boring in the best way: **adding a project should take under a minute, and
 nothing broken should ever reach production.**
@@ -96,6 +96,7 @@ the same way, with normal markdown:
 | `npm run build` | type-check + build to `dist/` |
 | `npm run preview` | serve the built output |
 | `npm run check` | type-check only |
+| `npm run test:site` | build, then run the site checks in `scripts/check-site.mjs` |
 
 ---
 
@@ -110,8 +111,8 @@ src/
 │   ├── work/              project write-ups      -> /work/<slug>/
 │   └── notes/             short notes            -> /notes/<slug>/
 ├── lib/content.ts         sorting, filtering, date formatting
-├── styles/global.css      design tokens, prose styles, utilities
-├── components/            Nav, Footer, cards, filter, SEO head
+├── styles/global.css      design tokens, layout, prose styles
+├── components/            nav, footer, rows, filter, head
 ├── layouts/               BaseLayout (chrome) + PostLayout (article)
 └── pages/                 routes
 ```
@@ -119,6 +120,17 @@ src/
 **Design tokens** are CSS custom properties at the top of `src/styles/global.css`. Change
 `--accent` in one place and the whole site follows. Every text/background pair currently clears
 WCAG AA — check the ratio before changing a colour used for body copy.
+
+---
+
+## Design
+
+The site is a hand-written workbench log: **square corners**, **serif body copy**, **monospace
+chrome**, one-pixel rules, and amber as the only accent. Dark is the default; `data-theme="light"`
+switches to the aged-paper palette. No Tailwind, no webfonts, no shadows or gradients.
+
+`node scripts/check-site.mjs final` protects the look — it fails if old utility classes or
+removed components creep back in.
 
 ---
 
@@ -176,5 +188,5 @@ hand:
 python3 scripts/make_og.py    # needs Pillow
 ```
 
-Requires `/usr/share/fonts/truetype/lato/` (present on Debian/Ubuntu). Edit the copy in the script
+Requires `/usr/share/fonts/truetype/dejavu/` (present on Debian/Ubuntu). Edit the copy in the script
 if the tagline changes.
