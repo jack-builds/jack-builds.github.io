@@ -2,7 +2,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
 
 const SITE = 'https://jack-builds.github.io';
 
@@ -15,9 +14,6 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
     }),
   ],
-  vite: {
-    plugins: [tailwindcss()],
-  },
   build: {
     inlineStylesheets: 'auto',
   },
