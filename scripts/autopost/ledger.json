@@ -167,6 +167,18 @@
         "vault:Personal/Hermes Agent/memory-probe.md"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:trans-catalina-costs-320-and-a-beach-route",
+      "collection": "note",
+      "slug": "trans-catalina-costs-320-and-a-beach-route",
+      "title": "A Trans-Catalina thru-hike costs $320. My Sierra overnights cost gas",
+      "summary": "Catalina charges per person per night plus a $103 ferry, while a Sierra overnight is $0–15. I want the island anyway, so I rebuilt the route to camp on beaches.",
+      "published_at": "2026-12-24T15:11:19.446Z",
+      "sources": [
+        "session:local-17ec219b1098a17ebda792f7d4723b6ca5db104d14122465852ba1a7e475c91c"
+      ],
+      "revision": 1
     }
   ]
 }
