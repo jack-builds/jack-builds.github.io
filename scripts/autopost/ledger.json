@@ -261,6 +261,18 @@
         "atlas:30-life/gear-quiver/ski.md"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:the-hiking-engine-works-the-running-tissue-doesnt",
+      "collection": "note",
+      "slug": "the-hiking-engine-works-the-running-tissue-doesnt",
+      "title": "Half Dome proved the hiking engine. The running tissue doesn't exist yet",
+      "summary": "A 19-mile Half Dome day says the engine is there, but a rolled ankle says the tissue isn't. So it's eight weeks of walk-run, three days a week, measured by time.",
+      "published_at": "2026-12-29T21:04:01.129Z",
+      "sources": [
+        "session:local-1fa00389837166c3bdb4b40b503c706a02619e8bca2844a03f4578de9b746ff5"
+      ],
+      "revision": 1
     }
   ]
 }
