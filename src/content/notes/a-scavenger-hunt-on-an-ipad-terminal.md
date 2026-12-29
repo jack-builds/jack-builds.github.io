@@ -14,13 +14,10 @@ An 18-page print kit (HTML plus a PDF), QR codes, a local web terminal served fr
 
 - briefing envelope and the locked case
 - UV pen reveals the terminal passcode on the badge
-- iPad terminal: passcode, then a Caesar cipher with a printed strip, which points to a location
-- a backwards card read in the bathroom mirror, then an envelope under the sink
-- a pigpen cipher, then a hallway
-- crawl the yarn laser web to a route card: type FILE 03
-- terminal wiretap: Morse audio plus a printed trace, which names a room
-- cushions, route card: type FILE 04
-- recon photo, then the dead drop and the key
+- iPad terminal: passcode, then a Caesar cipher with a printed strip
+- a couple of hands-on clues, a pigpen cipher and a yarn-laser crawl
+- terminal wiretap: Morse audio plus a printed trace, which unlocks FILE 04
+- a recon photo, then the dead drop and the key
 
 The lock is a keyed padlock with no digits and no phone in the story. The key waits in the dead drop; the two route cards carry the only terminal commands.
 
@@ -34,6 +31,6 @@ There was also a firewall surprise: the home server's ufw drops port 8123 by def
 
 ## What I'd keep
 
-Keep the kit, don't archive it. It can run again next Christmas for cousins with a new codename, new answers, new hiding spots and a new recon photo. Shut the server down, pause the file sync, and bump the saved-progress key so an old device doesn't resume mid-hunt.
+Keep the kit, don't archive it. It can run again next Christmas with a new codename, new answers, new hiding spots and a new recon photo. Shut the server down, pause the file sync, and bump the saved-progress key so an old device doesn't resume mid-hunt.
 
 The lesson is that the playtest is not optional. All three bugs were in the part I thought was finished, and every one showed up before the player touched it. The open question for next year is whether the difficulty still fits — probably easier, or a shorter route.

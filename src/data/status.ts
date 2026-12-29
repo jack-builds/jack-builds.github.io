@@ -23,7 +23,7 @@ export const NOW_ITEMS = [
   },
   {
     label: 'Outside',
-    value: 'Planning the 2027 Sierra season — Bubbs Creek into Vidette Meadow is the opener',
+    value: 'Planning the 2027 Sierra season',
     href: null,
   },
 ] as const;

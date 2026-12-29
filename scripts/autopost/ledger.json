@@ -74,7 +74,7 @@
       "published_at": "2026-12-19T15:59:23.859Z",
       "sources": [
         "session:local-65687cb3c4adcca05dfc406c7ca459db49d205e0fa72fb3cd20d0ef0962f7b41",
-        "vault:Personal/AI setup — plain English guide"
+        "vault:Personal/AI setup \u2014 plain English guide"
       ],
       "revision": 1
     },
@@ -92,24 +92,11 @@
       "revision": 1
     },
     {
-      "key": "note:my-camera-probe-boots-disarmed",
-      "collection": "note",
-      "slug": "my-camera-probe-boots-disarmed",
-      "title": "On a 1.8 V camera board, the safe default is off until proven otherwise",
-      "summary": "I got the Pico 2 probe running for the Blink camera flash, but the only pin I trust so far is ground at 0.8 Ω — and reading the multimeter was the real work.",
-      "published_at": "2026-12-23T15:45:14.857Z",
-      "sources": [
-        "session:local-c48f259e4c02cfc09022eed6e347808fe9d15989e45515a89f6a0ae4ffd20284",
-        "atlas:10-projects/blink-local"
-      ],
-      "revision": 1
-    },
-    {
       "key": "note:expedition-list-four-tiers-five-trips",
       "collection": "note",
       "slug": "expedition-list-four-tiers-five-trips",
       "title": "I sorted my expedition wish list into four tiers and five real trips",
-      "summary": "Packrafting, bikepacking and hiking from the Sierra to Greenland, sorted by what each one asks of you first — and the five that survived the cut.",
+      "summary": "Packrafting, bikepacking and hiking from the Sierra to Greenland, sorted by what each one asks of you first \u2014 and the five that survived the cut.",
       "published_at": "2026-12-23T15:46:07.435Z",
       "sources": [
         "session:local-ab24155508d22a4ff47d2925f9631d0acfad342e08f208a4aa256ffe0c8e5abb"
@@ -121,7 +108,7 @@
       "collection": "note",
       "slug": "five-shelters-and-the-floor-length-number",
       "title": "I went looking for a 1-person tent and the numbers said 2-person",
-      "summary": "Five shelters at live prices and one measurement that killed every 1P: floor length. I'm going with the 2P X-Mid 2 — $319 plus poles, over budget.",
+      "summary": "Five shelters at live prices and one measurement that killed every 1P: floor length. I'm going with the 2P X-Mid 2 \u2014 $319 plus poles, over budget.",
       "published_at": "2026-12-23T15:47:07.431Z",
       "sources": [
         "session:local-04ab3151b57bf8ad856a068c7b91293bc7a8df417cc84af7e5865fbcc2fe183f",
@@ -173,7 +160,7 @@
       "collection": "note",
       "slug": "trans-catalina-costs-320-and-a-beach-route",
       "title": "A Trans-Catalina thru-hike costs $320. My Sierra overnights cost gas",
-      "summary": "Catalina charges per person per night plus a $103 ferry, while a Sierra overnight is $0–15. I want the island anyway, so I rebuilt the route to camp on beaches.",
+      "summary": "Catalina charges per person per night plus a $103 ferry, while a Sierra overnight is $0\u201315. I want the island anyway, so I rebuilt the route to camp on beaches.",
       "published_at": "2026-12-24T15:11:19.446Z",
       "sources": [
         "session:local-17ec219b1098a17ebda792f7d4723b6ca5db104d14122465852ba1a7e475c91c"
@@ -212,7 +199,7 @@
       "collection": "note",
       "slug": "learning-to-sew-my-own-ultralight-gear",
       "title": "I'm learning to sew my own ultralight gear, starting with bags",
-      "summary": "My sister's sewing machine got me into making gear. The plan: a practice stuff sack, a food bag, then a 9 x 9 silpoly tarp — and no DCF until later.",
+      "summary": "My sister's sewing machine got me into making gear. The plan: a practice stuff sack, a food bag, then a 9 x 9 silpoly tarp \u2014 and no DCF until later.",
       "published_at": "2026-12-29T20:59:53.681Z",
       "sources": [
         "session:local-977b88323021a646d881cf4be63b828538428045362b02c33ee2452ec85c78d1",
@@ -226,7 +213,7 @@
       "collection": "note",
       "slug": "a-scavenger-hunt-on-an-ipad-terminal",
       "title": "I built a 45-minute scavenger hunt around an iPad terminal and a keyed padlock",
-      "summary": "An 18-page print kit, a local web terminal and a keyed padlock — and three bugs that only a playtest caught before the run.",
+      "summary": "An 18-page print kit, a local web terminal and a keyed padlock \u2014 and three bugs that only a playtest caught before the run.",
       "published_at": "2026-12-29T21:00:52.712Z",
       "sources": [
         "session:local-470be96b632478507ce3568499085a6d21d5c53d842b38d562e4e5c417677129",
@@ -240,37 +227,12 @@
       "collection": "note",
       "slug": "i-sorted-103-ways-to-cook-on-fire",
       "title": "I sorted 103 ways to cook on fire and cut it to a 12-week plan",
-      "summary": "I picked 63 of 103 fire-cooking techniques, then cut to five weekly skills and a 12-week plan — and the first cook proved the fire is the hard part, not the recipe.",
+      "summary": "I picked 63 of 103 fire-cooking techniques, then cut to five weekly skills and a 12-week plan \u2014 and the first cook proved the fire is the hard part, not the recipe.",
       "published_at": "2026-12-29T21:01:49.396Z",
       "sources": [
         "session:local-b095b57784ad7ced88bf661d7c9b3994fc1b7f36ae62ce656b85c5ea9e4c22c8",
         "atlas:30-life/fire-cooking-tier1-2-playbook.md",
         "atlas:30-life/fire-cooking-log.md"
-      ],
-      "revision": 1
-    },
-    {
-      "key": "note:at-us-14-half-the-130-flex-ski-boots-dont-exist",
-      "collection": "note",
-      "slug": "at-us-14-half-the-130-flex-ski-boots-dont-exist",
-      "title": "At US 14, half the 130-flex ski boots I wanted don't exist in my size",
-      "summary": "A size-14 foot is MP 31.5, and the Lange and Tecnica 130s stop at 29.5. So I'm buying fitted boots first, in April, and treating the skis as optional.",
-      "published_at": "2026-12-29T21:02:58.356Z",
-      "sources": [
-        "session:local-ebe5b1a942d7d9c2e6899d75f5dd02617fdce867d1b9c55bbacaf6eaff926280",
-        "atlas:30-life/gear-quiver/ski.md"
-      ],
-      "revision": 1
-    },
-    {
-      "key": "note:the-hiking-engine-works-the-running-tissue-doesnt",
-      "collection": "note",
-      "slug": "the-hiking-engine-works-the-running-tissue-doesnt",
-      "title": "Half Dome proved the hiking engine. The running tissue doesn't exist yet",
-      "summary": "A 19-mile Half Dome day says the engine is there, but a rolled ankle says the tissue isn't. So it's eight weeks of walk-run, three days a week, measured by time.",
-      "published_at": "2026-12-29T21:04:01.129Z",
-      "sources": [
-        "session:local-1fa00389837166c3bdb4b40b503c706a02619e8bca2844a03f4578de9b746ff5"
       ],
       "revision": 1
     },

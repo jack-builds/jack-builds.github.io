@@ -12,11 +12,11 @@ I want to do the Trans-Catalina Trail. Then I added up what it costs and it brok
 
 | Trip | Fees per person | Fuel round trip |
 | --- | --- | --- |
-| Case Mountain BLM overnighter | $0 — free dispersed camping, no permit | ~$34–38 (130 mi) |
-| Sierra NF (Jennie Lakes) | $0 — no wilderness permit for overnights | ~$69–76 (260 mi) |
+| Case Mountain BLM overnighter | $0 — free dispersed camping, no permit | ~$34–38 |
+| Sierra NF (Jennie Lakes) | $0 — no wilderness permit for overnights | ~$69–76 |
 | SEKI backcountry, quota season | $15 per permit + $5/person, plus $35 per vehicle entry | ~$69–76 |
 | SEKI backcountry now through May 28, 2027 | $0 — free, self-issued, no quota | ~$69–76 |
-| Trans-Catalina Trail | $103 ferry + about $43–45 × 5 camp nights ≈ $320 | ~$116–129 (438 mi) |
+| Trans-Catalina Trail | $103 ferry + about $43–45 × 5 camp nights ≈ $320 | ~$116–129 |
 
 Fuel is at 17 mpg and $4.50–5.00 gas. The TCT ferry is $93 plus $10 island wharfage to Avalon, or $101 to Two Harbors. Parking at San Pedro is $23 a day, so five days adds about $115 if I drive myself in.
 
@@ -24,7 +24,7 @@ Fuel is at 17 mpg and $4.50–5.00 gas. The TCT ferry is $93 plus $10 island wha
 
 88% of the island is Catalina Island Conservancy land. You can only camp in five established campgrounds, charged per person, per night, with dynamic pricing like a hotel. In summer a basic site has run over $100 a night; in February one hiker paid about $43 all-in. There's no road, so the ferry is a toll: a 22-mile crossing with one winter operator from San Pedro and no youth or student fare.
 
-If the cost stings, the levers are clear: go midweek in February for the cheap rate, skip the parking by getting dropped at San Pedro, haul water from Two Harbors instead of buying the $20–27 Parsons Landing locker, and look at the $50 Conservancy membership — it's 50% off Black Jack, Little Harbor and Parsons, which on four nights at $45 is about $90 off.
+If the cost stings, the levers are clear: go midweek in the cheap season, skip the parking, haul water from Two Harbors instead of buying the $20–27 Parsons Landing locker, and look at the $50 Conservancy membership — it's 50% off Black Jack, Little Harbor and Parsons, which on four nights at $45 is about $90 off.
 
 ## The route I actually want
 
@@ -47,8 +47,8 @@ The order puts the beachiest days on the calmer south side and saves the empty w
 - **No camping past Parsons.** Starlight Beach is day-use only, so the far end is an out-and-back from Parsons and costs an extra night.
 - **Parsons has no potable water.** Either buy the water locker from Two Harbors before walking in, or haul about 16 lb of it 6.7 miles.
 - **Swimming has no lifeguards.** Winter ocean runs in the mid-50s to 60°F. The south side is the lee side on a typical winter swell; Parsons and Starlight face the weather.
-- **Day 1 is still the hardest day.** The 8:45 ferry puts me in Avalon around 10 a.m. with 10.7 miles and 3,000 ft to go before dark. A night at Hermit Gulch, one mile from town, fixes it for the price of one more camp night.
-- **When to book.** January and February camps are bookable now; March onward opens January 5 at 8 a.m. PT.
+- **Day 1 is still the hardest day.** The morning ferry puts me in Avalon around 10 a.m. with 10.7 miles and 3,000 ft to go before dark. A night at Hermit Gulch, one mile from town, fixes it for the price of one more camp night.
+- **When to book.** Camps open on a rolling window; spring dates go live two months ahead.
 
 ## The open question
 

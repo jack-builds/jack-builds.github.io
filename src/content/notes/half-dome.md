@@ -50,5 +50,5 @@ meet.
 | --- | --- |
 | Distance | 19.17 mi |
 | Gain | 7,020 ft |
-| Partners | Dad, Grant, Steve |
+| Partners | Family and a friend |
 | Peaks | Half Dome |

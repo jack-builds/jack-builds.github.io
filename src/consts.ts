@@ -5,9 +5,9 @@
 
 export const SITE = {
   title: 'Jack Warkentin',
-  tagline: 'Notes from a workbench in the Sierra Nevada foothills.',
+  tagline: 'Notes from a workbench in the Sierra Nevada.',
   description:
-    'Hardware, software, and the Sierra Nevada — notes from a workbench in the Sierra foothills.',
+    'Hardware, software, and the Sierra Nevada — notes from a workbench in the Sierra Nevada.',
   url: 'https://jack-builds.github.io',
   author: 'Jack Warkentin',
   locale: 'en_US',

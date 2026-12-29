@@ -20,7 +20,7 @@ I searched GitHub for "skydive alternative": 534 repos, every one created Decemb
 
 ## Why I didn't install one
 
-I checked my Mac before deciding. It's an arm64 Air on macOS 27.0.1, I'm not in the admin group, and it's managed by my school. The only place I can install anything is `~/Applications`.
+I checked my Mac before deciding. It's an arm64 Air on macOS 27.0.1 and I'm not in the admin group on a managed laptop. The only place I can install anything is `~/Applications`.
 
 1. **Wrong machine.** Freefall's build isn't signed or notarized, so first launch needs the admin-gated "Open Anyway" — and then Screen Recording, Accessibility and Input Monitoring. Those are exactly the grants a managed laptop can block or audit. An install attempt that trips that isn't an experiment, it's a conversation with IT.
 2. **It duplicates what I already run.** My Hermes setup already drives this Mac with `computer_use`, with speech in and out. The clones add a nicer feel — live video, mid-sentence clicking — not an ability I'm missing.
@@ -28,6 +28,6 @@ I checked my Mac before deciding. It's an arm64 Air on macOS 27.0.1, I'm not in 
 
 ## What I'm actually watching
 
-I wanted a good one to recommend to other students. Right now I don't have one. The interesting part isn't the clone anyway — it's the interface: watching the screen continuously and acting mid-sentence. If that shows up as a mode in the agent I already run, I get the speed without a three-day-old binary holding screen recording.
+I wanted a good one to recommend to other people on locked-down laptops. Right now I don't have one. The interesting part isn't the clone anyway — it's the interface: watching the screen continuously and acting mid-sentence. If that shows up as a mode in the agent I already run, I get the speed without a three-day-old binary holding screen recording.
 
 The open question is whether any of these reach signed, notarized and narrow-permissions before the hype dies. 534 repos in two days says most of them won't.

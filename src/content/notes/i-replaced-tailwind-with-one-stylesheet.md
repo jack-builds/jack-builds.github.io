@@ -12,7 +12,7 @@ What I wanted was a small corner of the early internet: a techy workbench log, s
 
 ## I deleted more than I added
 
-- **The Listening Year is gone.** The `/listening/` route, its work page, `plan.json`, `plan.md`, the year-plan data, the generator script, its test script, the nav item, and both package scripts. `/listening/` is a 404 now.
+- **The Listening Year is gone.** The listening route, its work page, `plan.json`, `plan.md`, the year-plan data, the generator script, its test script, the nav item, and both package scripts. The old URL is a 404 now.
 - **Tailwind and Inter are gone.** `package.json` is Astro, three integrations, TypeScript and `@astrojs/check`. No CSS framework, no webfonts.
 - **Cards are gone.** Notes and projects are ruled rows now, so `NoteCard` and `WorkCard` became `NoteRow` and `WorkRow`.
 

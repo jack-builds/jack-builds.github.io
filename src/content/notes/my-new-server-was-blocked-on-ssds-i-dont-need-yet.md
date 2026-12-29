@@ -6,7 +6,7 @@ tags: ["ai", "agents", "homelab", "systems"]
 draft: false
 ---
 
-I pitched an idea: put my whole family's agents on my Raspberry Pi, make the Pi the agent machine, build custom software on top so everyone in the house gets their own assistant. The answer was that most of what I thought I'd have to build already exists, and the Pi is the wrong machine.
+I pitched an idea: put an agent for everyone in my household on my Raspberry Pi, make the Pi the agent machine, build custom software on top so everyone in the house gets their own assistant. The answer was that most of what I thought I'd have to build already exists, and the Pi is the wrong machine.
 
 ## What already exists, and what doesn't
 
