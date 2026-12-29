@@ -220,6 +220,20 @@
         "https://dutchwaregear.com/product/xenon-sil-1-1/"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:a-scavenger-hunt-on-an-ipad-terminal",
+      "collection": "note",
+      "slug": "a-scavenger-hunt-on-an-ipad-terminal",
+      "title": "I built a 45-minute scavenger hunt around an iPad terminal and a keyed padlock",
+      "summary": "An 18-page print kit, a local web terminal and a keyed padlock — and three bugs that only a playtest caught before the run.",
+      "published_at": "2026-12-29T21:00:52.712Z",
+      "sources": [
+        "session:local-470be96b632478507ce3568499085a6d21d5c53d842b38d562e4e5c417677129",
+        "atlas:30-life/christmas-hunt-2026/README.md",
+        "atlas:30-life/christmas-hunt-2026/web/terminal.html"
+      ],
+      "revision": 1
     }
   ]
 }
