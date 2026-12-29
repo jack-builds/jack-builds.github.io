@@ -206,6 +206,20 @@
         "repo:.github/workflows/deploy.yml"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:learning-to-sew-my-own-ultralight-gear",
+      "collection": "note",
+      "slug": "learning-to-sew-my-own-ultralight-gear",
+      "title": "I'm learning to sew my own ultralight gear, starting with bags",
+      "summary": "My sister's sewing machine got me into making gear. The plan: a practice stuff sack, a food bag, then a 9 x 9 silpoly tarp — and no DCF until later.",
+      "published_at": "2026-12-29T20:59:53.681Z",
+      "sources": [
+        "session:local-977b88323021a646d881cf4be63b828538428045362b02c33ee2452ec85c78d1",
+        "https://ripstopbytheroll.com/products/1-1-oz-silpoly",
+        "https://dutchwaregear.com/product/xenon-sil-1-1/"
+      ],
+      "revision": 1
     }
   ]
 }
