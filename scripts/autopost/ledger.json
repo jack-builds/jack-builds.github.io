@@ -234,6 +234,20 @@
         "atlas:30-life/christmas-hunt-2026/web/terminal.html"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:i-sorted-103-ways-to-cook-on-fire",
+      "collection": "note",
+      "slug": "i-sorted-103-ways-to-cook-on-fire",
+      "title": "I sorted 103 ways to cook on fire and cut it to a 12-week plan",
+      "summary": "I picked 63 of 103 fire-cooking techniques, then cut to five weekly skills and a 12-week plan — and the first cook proved the fire is the hard part, not the recipe.",
+      "published_at": "2026-12-29T21:01:49.396Z",
+      "sources": [
+        "session:local-b095b57784ad7ced88bf661d7c9b3994fc1b7f36ae62ce656b85c5ea9e4c22c8",
+        "atlas:30-life/fire-cooking-tier1-2-playbook.md",
+        "atlas:30-life/fire-cooking-log.md"
+      ],
+      "revision": 1
     }
   ]
 }
