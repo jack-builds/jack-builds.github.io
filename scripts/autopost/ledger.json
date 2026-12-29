@@ -298,6 +298,20 @@
         "vault:Personal/Hermes Agent/memory-probe.md"
       ],
       "revision": 1
+    },
+    {
+      "key": "work:this-site",
+      "collection": "work",
+      "slug": "this-site",
+      "title": "This site",
+      "summary": "A hand-built Astro site with strict content schemas and a plain hand-written stylesheet, so publishing is dropping a file in a folder and nothing broken can reach production.",
+      "published_at": "2026-12-29T21:06:43.980Z",
+      "sources": [
+        "session:local-5189d15b6c09ac3fc0bd75ad75deba8439c5ad1f79e53569ddcdc1f33a6afc76",
+        "repo:scripts/check-site.mjs",
+        "repo:README.md"
+      ],
+      "revision": 1
     }
   ]
 }
