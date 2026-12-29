@@ -273,6 +273,18 @@
         "session:local-1fa00389837166c3bdb4b40b503c706a02619e8bca2844a03f4578de9b746ff5"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:my-n8n-workflows-ran-out-of-search-credits",
+      "collection": "note",
+      "slug": "my-n8n-workflows-ran-out-of-search-credits",
+      "title": "My n8n workflows ran out of search credits, and one kept reporting success",
+      "summary": "Tavily's free 1,000 credits ran out on Dec 23. Daily News errored daily; Rabbit Hole reported success and wrote six issues with no research.",
+      "published_at": "2026-12-29T21:04:52.009Z",
+      "sources": [
+        "session:local-3f4c2d3507f36207c10e31cef41974360aec614e6ff4b8985abea57c5386d1bd"
+      ],
+      "revision": 1
     }
   ]
 }
