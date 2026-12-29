@@ -191,6 +191,21 @@
         "session:local-b27a27f0e592814a29f479fb07ada475806e3ef3d5353da5897914e2208bd17b"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:i-replaced-tailwind-with-one-stylesheet",
+      "collection": "note",
+      "slug": "i-replaced-tailwind-with-one-stylesheet",
+      "title": "I replaced Tailwind with one hand-written stylesheet",
+      "summary": "I wanted the site to feel like a small corner of the early internet, so I dropped Tailwind and Inter, deleted the Listening Year, and wrote 19 checks to keep it that way.",
+      "published_at": "2026-12-29T20:58:29.116Z",
+      "sources": [
+        "session:local-5189d15b6c09ac3fc0bd75ad75deba8439c5ad1f79e53569ddcdc1f33a6afc76",
+        "repo:scripts/check-site.mjs",
+        "repo:src/styles/global.css",
+        "repo:.github/workflows/deploy.yml"
+      ],
+      "revision": 1
     }
   ]
 }
