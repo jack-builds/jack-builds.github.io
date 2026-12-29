@@ -285,6 +285,19 @@
         "session:local-3f4c2d3507f36207c10e31cef41974360aec614e6ff4b8985abea57c5386d1bd"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:one-stuck-row-froze-my-agents-memory",
+      "collection": "note",
+      "slug": "one-stuck-row-froze-my-agents-memory",
+      "title": "A stuck database row froze my agent's memory for 12 days",
+      "summary": "Hindsight stopped consolidating on Dec 17. The cause was one orphaned row owned by a dead worker id, and restarting the container couldn't fix it.",
+      "published_at": "2026-12-29T21:05:45.472Z",
+      "sources": [
+        "session:local-65687cb3c4adcca05dfc406c7ca459db49d205e0fa72fb3cd20d0ef0962f7b41",
+        "vault:Personal/Hermes Agent/memory-probe.md"
+      ],
+      "revision": 1
     }
   ]
 }
