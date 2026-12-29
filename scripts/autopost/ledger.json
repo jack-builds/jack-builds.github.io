@@ -248,6 +248,19 @@
         "atlas:30-life/fire-cooking-log.md"
       ],
       "revision": 1
+    },
+    {
+      "key": "note:at-us-14-half-the-130-flex-ski-boots-dont-exist",
+      "collection": "note",
+      "slug": "at-us-14-half-the-130-flex-ski-boots-dont-exist",
+      "title": "At US 14, half the 130-flex ski boots I wanted don't exist in my size",
+      "summary": "A size-14 foot is MP 31.5, and the Lange and Tecnica 130s stop at 29.5. So I'm buying fitted boots first, in April, and treating the skis as optional.",
+      "published_at": "2026-12-29T21:02:58.356Z",
+      "sources": [
+        "session:local-ebe5b1a942d7d9c2e6899d75f5dd02617fdce867d1b9c55bbacaf6eaff926280",
+        "atlas:30-life/gear-quiver/ski.md"
+      ],
+      "revision": 1
     }
   ]
 }
